@@ -27,6 +27,10 @@ public class Account {
         return balance;
     }
 
+    protected boolean canWithdraw(double amount) {
+        return amount <= balance;
+    }
+
     public boolean deposit(double amount) {
         if (amount <= 0) {
             return false;
@@ -36,11 +40,15 @@ public class Account {
     }
 
     public boolean withdraw(double amount) {
-        if (amount <= 0 || amount > balance) {
+        if (amount <= 0 || !canWithdraw(amount)) {
             return false;
         }
         balance -= amount;
         return true;
+    }
+
+    public String getInfo() {
+        return "Расчётный счёт №" + accountNumber + " (" + owner + ") | Баланс: " + String.format("%.2f", balance) + " руб.";
     }
 }
 

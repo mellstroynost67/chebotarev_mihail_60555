@@ -16,10 +16,29 @@ public class Bank {
         this.nextAccountId = 1001;
     }
 
-    public Account openAccount(String owner, double initialBalance) {
+    private String generateAccountNumber() {
         String number = "acc" + nextAccountId;
         nextAccountId++;
+        return number;
+    }
+
+    public Account openAccount(String owner, double initialBalance) {
+        String number = generateAccountNumber();
         Account account = new Account(owner, number, initialBalance);
+        accounts.put(number, account);
+        return account;
+    }
+
+    public DebitAccount openDebitAccount(String owner, double initialBalance, double minBalance) {
+        String number = generateAccountNumber();
+        DebitAccount account = new DebitAccount(owner, number, initialBalance, minBalance);
+        accounts.put(number, account);
+        return account;
+    }
+
+    public CreditAccount openCreditAccount(String owner, double initialBalance, double creditLimit) {
+        String number = generateAccountNumber();
+        CreditAccount account = new CreditAccount(owner, number, initialBalance, creditLimit);
         accounts.put(number, account);
         return account;
     }
@@ -54,7 +73,7 @@ public class Bank {
             return false;
         }
         if (!account.withdraw(amount)) {
-            history.add(new Transaction("Снятие", amount, accountNumber, null, false, "недостаточно средств"));
+            history.add(new Transaction("Снятие", amount, accountNumber, null, false, "превышен доступный лимит/остаток"));
             return false;
         }
         history.add(new Transaction("Снятие", amount, accountNumber, null, true, ""));
@@ -77,7 +96,7 @@ public class Bank {
             return false;
         }
         if (!from.withdraw(amount)) {
-            history.add(new Transaction("Перевод", amount, fromNumber, toNumber, false, "недостаточно средств"));
+            history.add(new Transaction("Перевод", amount, fromNumber, toNumber, false, "недостаточно средств/лимита"));
             return false;
         }
         to.deposit(amount);

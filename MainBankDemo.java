@@ -1,18 +1,26 @@
 public class MainBankDemo {
     public static void main(String[] args) {
         Bank bank = new Bank("Учебный Банк");
-        Account firstAccount = bank.openAccount("Иван", 1000);
-        Account secondAccount = bank.openAccount("Мария", 500);
+        Account regularAccount = bank.openAccount("Иван", 1000);
+        Account debitAccount = bank.openDebitAccount("Мария", 5000, 1000);
+        Account creditAccount = bank.openCreditAccount("Пётр", 1000, 5000);
 
-        bank.deposit(firstAccount.getAccountNumber(), 500);
-        bank.withdraw(firstAccount.getAccountNumber(), 2000);
-        bank.transfer(firstAccount.getAccountNumber(), secondAccount.getAccountNumber(), 700);
-        bank.transfer(firstAccount.getAccountNumber(), firstAccount.getAccountNumber(), 100);
+        System.out.println(regularAccount.getInfo());
+        System.out.println(debitAccount.getInfo());
+        System.out.println(creditAccount.getInfo());
 
-        System.out.println("Баланс Ивана: " + firstAccount.getBalance());
-        System.out.println("Баланс Марии: " + secondAccount.getBalance());
+        bank.deposit(regularAccount.getAccountNumber(), 500);
+        bank.withdraw(debitAccount.getAccountNumber(), 4500);
+        bank.withdraw(debitAccount.getAccountNumber(), 3500);
+        bank.transfer(creditAccount.getAccountNumber(), regularAccount.getAccountNumber(), 5500);
+        bank.transfer(regularAccount.getAccountNumber(), regularAccount.getAccountNumber(), 100);
 
-        System.out.println("\nИстория операций:");
+        System.out.println("\nИтоговые балансы:");
+        System.out.println(regularAccount.getInfo());
+        System.out.println(debitAccount.getInfo());
+        System.out.println(creditAccount.getInfo());
+
+        System.out.println("\nИстория операций банка:");
         for (Transaction transaction : bank.getHistory()) {
             System.out.println(transaction.getInfo());
         }
